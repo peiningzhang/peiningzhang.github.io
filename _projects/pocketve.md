@@ -1,51 +1,38 @@
 ---
-layout: page
+layout: paper
 title: PocketVE
 description: Stable and property-guided structure-based drug design with variance-exploding diffusion.
 img: assets/img/projects/pocketve/denoised.gif
 img_avoid_scaling: true
 importance: 0
 category: research
-_styles: |
-  .pocketve-page { line-height: 1.75; }
-  .pocketve-page .pv-intro { font-size: 1.15rem; }
-  .pocketve-page .pv-links { display: flex; flex-wrap: wrap; gap: .65rem; margin: 1.5rem 0 2rem; }
-  .pocketve-page .pv-links a { border: 1px solid var(--global-theme-color); border-radius: 2rem; padding: .35rem 1rem; }
-  .pocketve-page .pv-highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0; }
-  .pocketve-page .pv-highlight { border: 1px solid var(--global-divider-color); border-radius: 12px; padding: 1rem; }
-  .pocketve-page .pv-highlight strong { display: block; color: var(--global-theme-color); font-size: 1.8rem; }
-  .pocketve-page h2 { margin-top: 2.5rem; }
-  .pocketve-page figure { margin: 1.75rem 0; }
-  .pocketve-page figure img { width: 100%; height: auto; background: white; border-radius: 8px; }
-  .pocketve-page figcaption { font-size: .9rem; margin-top: .65rem; color: var(--global-text-color-light); }
-  .pocketve-page .pv-table { overflow-x: auto; margin: 1.5rem 0; }
-  .pocketve-page table { width: 100%; font-variant-numeric: tabular-nums; }
-  .pocketve-page th, .pocketve-page td { padding: .65rem; border-bottom: 1px solid var(--global-divider-color); white-space: nowrap; }
-  @media (max-width: 600px) { .pocketve-page .pv-highlights { grid-template-columns: 1fr; } }
 ---
 
 <div class="pocketve-page" markdown="1">
 
-**PocketVE: Stable and Property-Guided Structure-Based Drug Design with Variance-Exploding Diffusion**
+<header class="pv-hero">
+  <span class="pv-venue">NeurIPS 2026</span>
+  <h1>PocketVE: Stable and Property-Guided Structure-Based Drug Design with Variance-Exploding Diffusion</h1>
+  <p class="pv-authors">Peining Zhang · Jinbo Bi</p>
+  <p>University of Connecticut</p>
+  <nav class="pv-links" aria-label="Paper resources">
+    <a href="https://arxiv.org/abs/2609.08101"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Paper</a>
+    <a href="https://arxiv.org/pdf/2609.08101"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i>PDF</a>
+    <a href="{{ '/assets/pdf/pocketve/PocketVE_NeurIPS2026_Poster_v3.pdf' | relative_url }}"><i class="fa-solid fa-image" aria-hidden="true"></i>Poster</a>
+    <a href="{{ '/assets/pdf/pocketve/PocketVE_NeurIPS2026_5min.pptx' | relative_url }}"><i class="fa-solid fa-display" aria-hidden="true"></i>Slides</a>
+  </nav>
+</header>
 
-Peining Zhang · Jinbo Bi · University of Connecticut · **NeurIPS 2026**
+<figure class="pv-visual">
+  <img src="{{ '/assets/img/projects/pocketve/generation.gif' | relative_url }}" alt="PocketVE sampling trajectory and denoised ligand predictions inside a protein binding pocket" fetchpriority="high">
+  <figcaption>From noisy ligand atoms to a 3D ligand, conditioned on a protein binding pocket.</figcaption>
+</figure>
 
-<p class="pv-intro">PocketVE generates 3D ligands for a given protein pocket and lets users steer molecular properties at sampling time while maintaining physically plausible geometry.</p>
-
-<nav class="pv-links" aria-label="Paper resources">
-  <a href="https://arxiv.org/abs/2609.08101">Paper</a>
-  <a href="https://arxiv.org/pdf/2609.08101">PDF</a>
-  <a href="{{ '/assets/pdf/pocketve/PocketVE_NeurIPS2026_Poster_v3.pdf' | relative_url }}">Poster</a>
-  <a href="{{ '/assets/pdf/pocketve/PocketVE_NeurIPS2026_5min.pptx' | relative_url }}">Slides (PPTX)</a>
-</nav>
-
-## From noisy atoms to a pocket-conditioned ligand
+<p class="pv-intro">PocketVE generates pocket-conditioned 3D ligands with controllable molecular properties and physically plausible geometry.</p>
 
 Optimizing predicted binding scores or molecular properties can distort a generated ligand's 3D geometry. PocketVE treats physical geometry and property control as coupled objectives.
 
-{% include generation_animation.liquid name="PocketVE" denoised="/assets/img/projects/pocketve/denoised.gif" generation="/assets/img/projects/pocketve/generation.gif" caption="Denoised ligand predictions evolve inside the protein pocket over 100 sampling steps. The camera and scale remain fixed." %}
-
-The colored atoms show successive denoised ligand predictions; the surrounding surface represents the protein pocket. This is one recorded sampling trajectory, using the generated coordinates without docking or minimization.
+<p class="pv-note">The animation shows one recorded sampling trajectory with generated coordinates, without docking, minimization, or interpolation.</p>
 
 ## How PocketVE works
 
@@ -53,7 +40,7 @@ The colored atoms show successive denoised ligand predictions; the surrounding s
   <a href="{{ '/assets/img/projects/pocketve/reference/method-overview.png' | relative_url }}">
     <img src="{{ '/assets/img/projects/pocketve/reference/method-overview.png' | relative_url }}" alt="PocketVE pipeline: VE coordinate denoising, discrete atom-type generation, classifier-free guidance, and training-time pocket perturbation" loading="lazy">
   </a>
-  <figcaption>Method overview, adapted from Figure 1. Select the figure to view it at full resolution.</figcaption>
+  <figcaption>Method overview, adapted from Figure 1.</figcaption>
 </figure>
 
 1. **Pocket-aware denoising.** VE diffusion refines continuous ligand coordinates, while discrete flow matching generates atom types. Pocket-aware EDM input scaling preserves the shared protein–ligand coordinate frame at low noise.
@@ -81,9 +68,11 @@ On **CrossDocked2020**, evaluation follows **GenBench3D** over 100 test pockets,
 
 </div>
 
-Selected comparisons from Table 1 of the paper. **Joint-Ref** is the fraction of generated ligands that simultaneously match or improve on the same pocket's reference ligand in Vina Dock, QED, and normalized SA. Lower Vina Dock is better; higher QED and normalized SA are better.
+<p class="pv-note">Selected comparisons from Table 1. Joint-Ref measures the fraction matching or improving on the same pocket's reference ligand in Vina Dock, QED, and normalized SA. Lower Vina Dock is better; higher QED and normalized SA are better.</p>
 
-PocketVE improves validity by **22.0 percentage points** and reduces mean strain by approximately **72%** relative to guided TAGMol. Relative to TargetDiff, validity is comparable while mean strain is lower. PAFlow achieves a stronger median Vina Dock score, illustrating the trade-off between predicted affinity and geometry. These computational metrics do not establish experimental binding affinity.
+PocketVE improves validity by **22.0 percentage points** and reduces mean strain by approximately **72%** relative to guided TAGMol. Relative to TargetDiff, validity is comparable while mean strain is lower. PAFlow achieves a stronger median Vina Dock score, illustrating the trade-off between predicted affinity and geometry.
+
+<p class="pv-note">Computational scores do not establish experimental binding affinity.</p>
 
 ## Guidance is a trade-off
 
@@ -102,7 +91,7 @@ Moderate guidance balances target-related objectives and geometric quality. Stro
   <a href="{{ '/assets/img/projects/pocketve/reference/case-study-5d7n-full.png' | relative_url }}">
     <img src="{{ '/assets/img/projects/pocketve/reference/case-study-5d7n-full.png' | relative_url }}" alt="Reference ligand and generated ligands from TAGMol, TargetDiff, PAFlow, and PocketVE for pocket 5D7N" loading="lazy">
   </a>
-  <figcaption>Representative examples for pocket 5D7N, from Figure 4. Select the image to inspect the structures at full resolution. This single-pocket illustration complements the benchmark rather than replacing it.</figcaption>
+  <figcaption>Representative examples for pocket 5D7N, from Figure 4. This single-pocket illustration complements the full benchmark.</figcaption>
 </figure>
 
 <div class="pv-table" markdown="1">
@@ -121,7 +110,16 @@ For these displayed examples, PocketVE combines a favorable docking score with Q
 
 ## Sampling efficiency
 
-At s = 5, PocketVE samples 10,000 ligands in **234.1 seconds**, compared with 249.8 seconds for PAFlow, 1,382.5 seconds for TargetDiff, and 2,433.3 seconds for TAGMol. These timings use one NVIDIA A100, batch size 10, and no mixed precision, and exclude docking, MMFF relaxation, and other post-processing (Table 2).
+At s = 5, PocketVE samples 10,000 ligands in **234.1 seconds**: approximately **5.9× faster than TargetDiff** and **10.4× faster than TAGMol** under the reported setup.
+
+<div class="pv-speeds" role="img" aria-label="Sampling time for 10,000 ligands: PocketVE 234.1 seconds, PAFlow 249.8 seconds, TargetDiff 1382.5 seconds, TAGMol 2433.3 seconds. Lower is better.">
+  <div class="pv-speed"><strong>PocketVE</strong><span class="pv-track"><span class="pv-bar pv-bar-primary" style="width: 9.62%"></span></span><span>234.1 s</span></div>
+  <div class="pv-speed"><span>PAFlow</span><span class="pv-track"><span class="pv-bar" style="width: 10.27%"></span></span><span>249.8 s</span></div>
+  <div class="pv-speed"><span>TargetDiff</span><span class="pv-track"><span class="pv-bar" style="width: 56.82%"></span></span><span>1,382.5 s</span></div>
+  <div class="pv-speed"><span>TAGMol</span><span class="pv-track"><span class="pv-bar" style="width: 100%"></span></span><span>2,433.3 s</span></div>
+</div>
+
+<p class="pv-note">Table 2: one NVIDIA A100, batch size 10, no mixed precision. Timings exclude docking, MMFF relaxation, and other post-processing.</p>
 
 ## Citation
 
