@@ -125,7 +125,12 @@ body > .container[role="main"] {
 .pocketve-page td {
   padding: 0.65rem;
   border-bottom: 1px solid var(--global-divider-color);
-  white-space: nowrap;
+  white-space: normal;
+  vertical-align: middle;
+}
+.pocketve-page th {
+  line-height: 1.4;
+  padding: 0.6rem 0.4rem;
 }
 .pocketve-page .pv-speeds {
   max-width: 850px;

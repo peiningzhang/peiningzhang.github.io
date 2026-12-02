@@ -59,12 +59,12 @@ On **CrossDocked2020**, evaluation follows **GenBench3D** over 100 test pockets,
 
 <div class="pv-table" markdown="1">
 
-| Method               | Median Vina Dock ↓ (kcal/mol) | Median QED ↑ | Median normalized SA ↑ | 3D validity ↑ | Mean strain ↓ (kcal/mol) | Joint-Ref ↑ |
-| -------------------- | ----------------------------: | -----------: | ---------------------: | ------------: | -----------------------: | ----------: |
-| TargetDiff           |                         −7.91 |         0.48 |                   0.58 |         78.4% |                    306.0 |        5.7% |
-| TAGMol (guided)      |                         −8.69 |         0.56 |                   0.56 |         58.6% |                    457.4 |        7.1% |
-| PAFlow               |                         −9.49 |         0.50 |                   0.57 |         47.4% |                   1834.6 |        8.9% |
-| **PocketVE (s = 5)** |                     **−8.89** |     **0.64** |               **0.71** |     **80.6%** |                **127.9** |   **26.4%** |
+| Method               | Median<br>Vina Dock ↓<br>(kcal/mol) | Median<br>QED ↑ | Median<br>normalized SA ↑ | 3D<br>validity ↑ | Mean strain ↓<br>(kcal/mol) | Joint-Ref ↑ |
+| -------------------- | ----------------------------------: | --------------: | ------------------------: | ---------------: | --------------------------: | ----------: |
+| TargetDiff           |                               −7.91 |            0.48 |                      0.58 |            78.4% |                       306.0 |        5.7% |
+| TAGMol (guided)      |                               −8.69 |            0.56 |                      0.56 |            58.6% |                       457.4 |        7.1% |
+| PAFlow               |                               −9.49 |            0.50 |                      0.57 |            47.4% |                      1834.6 |        8.9% |
+| **PocketVE (s = 5)** |                           **−8.89** |        **0.64** |                  **0.71** |        **80.6%** |                   **127.9** |   **26.4%** |
 
 </div>
 
