@@ -5,6 +5,7 @@ description: Stable and property-guided structure-based drug design with varianc
 img: assets/img/projects/pocketve/denoised.gif
 img_avoid_scaling: true
 importance: 0
+github: https://github.com/peiningzhang/PocketVE
 category: research
 ---
 
@@ -16,6 +17,7 @@ category: research
   <p class="pv-authors">Peining Zhang · Jinbo Bi</p>
   <p>University of Connecticut</p>
   <nav class="pv-links" aria-label="Paper resources">
+    <a href="https://github.com/peiningzhang/PocketVE"><i class="fa-brands fa-github" aria-hidden="true"></i>Code</a>
     <a href="https://arxiv.org/abs/2609.08101"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Paper</a>
     <a href="https://arxiv.org/pdf/2609.08101"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i>PDF</a>
     <a href="{{ '/assets/pdf/pocketve/PocketVE_NeurIPS2026_Poster_v3.pdf' | relative_url }}"><i class="fa-solid fa-image" aria-hidden="true"></i>Poster</a>
@@ -86,6 +88,25 @@ PocketVE improves validity by **22.0 percentage points** and reduces mean strain
 Moderate guidance balances target-related objectives and geometric quality. Stronger guidance can distort geometry and shift the generated distribution. The paper also uses pocket-permutation and PoseCheck diagnostics to examine pocket specificity and steric compatibility.
 
 ## A representative pocket: 5D7N
+
+<div id="pv-explorer" data-root="{{ '/assets/structures/pocketve/5d7n/' | relative_url }}">
+  <div class="pv-explorer-controls">
+    <label for="pv-ligand">Ligand</label>
+    <select id="pv-ligand">
+      <option value="pocketve">PocketVE</option>
+      <option value="reference">Reference</option>
+      <option value="tagmol">TAGMol</option>
+      <option value="targetdiff">TargetDiff</option>
+      <option value="paflow">PAFlow</option>
+    </select>
+    <button id="pv-load" type="button">Explore in 3D</button>
+    <button id="pv-reset" type="button" disabled>Reset view</button>
+  </div>
+  <div id="pv-viewer" aria-label="Interactive 5D7N protein pocket and ligand" style="position: relative; height: 440px; width: 100%; background: #f8fafc; border-radius: 12px"></div>
+  <p id="pv-status" class="pv-note" role="status">Load the viewer, then drag to rotate and scroll to zoom. Choose a method to compare its displayed ligand.</p>
+</div>
+<p class="pv-note">Structures are the selected top-ranked examples from the 5D7N case-study export (pocket index 68), matching the metrics below. The interactive viewer uses 3Dmol.js and requires WebGL.</p>
+<script src="{{ '/assets/js/pocketve-viewer.js' | relative_url }}" defer></script>
 
 <figure>
   <a href="{{ '/assets/img/projects/pocketve/reference/case-study-5d7n-full.png' | relative_url }}">

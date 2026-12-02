@@ -1,6 +1,21 @@
 body > .container[role="main"] {
   max-width: 1120px;
 }
+.pv-explorer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 1rem 0;
+}
+.pv-explorer-controls button,
+.pv-explorer-controls select {
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #243349;
+}
 .pocketve-page {
   line-height: 1.8;
   padding-bottom: 3rem;
