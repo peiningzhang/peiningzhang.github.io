@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: paper
 title: VEDA
 description: 3D molecular generation via variance-exploding diffusion with annealing.
 img: assets/img/projects/veda/denoised.gif
@@ -9,32 +9,84 @@ category: research
 github: https://github.com/peiningzhang/VEDA
 ---
 
-### Overview
+<div class="paper-showcase" markdown="1">
 
-VEDA ("Generation of 3D Molecules via Variance-Exploding Diffusion with Annealing") addresses the trade-off between sampling efficiency and conformational accuracy in 3D molecular generation.
+<header class="pv-hero">
+  <span class="pv-venue">AAAI 2026 · Oral</span>
+  <h1>VEDA: Generation of 3D Molecules via Variance-Exploding Diffusion with Annealing</h1>
+  <p class="pv-authors">Peining Zhang · Jinbo Bi · Minghu Song</p>
+  <nav class="pv-links" aria-label="Paper resources">
+    <a href="https://doi.org/10.1609/aaai.v40i33.40063"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Paper</a>
+    <a href="https://arxiv.org/pdf/2511.09568"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i>arXiv PDF</a>
+    <a href="{{ '/assets/pdf/veda/veda-aaai-2026-poster.pdf' | relative_url }}"><i class="fa-solid fa-image" aria-hidden="true"></i>Poster</a>
+    <a href="https://github.com/peiningzhang/VEDA"><i class="fa-brands fa-github" aria-hidden="true"></i>Code</a>
+  </nav>
+</header>
 
-The framework combines continuous coordinate diffusion with discrete molecular-feature generation in a unified SE(3)-equivariant model.
+<figure class="pv-visual">
+  <img src="{{ '/assets/img/projects/veda/generation.gif' | relative_url }}" width="1280" height="730" alt="Two views of a VEDA generation trajectory, showing the sampler state and denoised prediction" fetchpriority="high">
+  <figcaption>The sampler state and denoised prediction over one recorded 100-step trajectory.</figcaption>
+</figure>
 
-### Generation in action
+<p class="pv-intro">VEDA combines variance-exploding diffusion with annealing to generate 3D molecules whose geometries change less during energy minimization.</p>
 
-{% include generation_animation.liquid name="VEDA" denoised="/assets/img/projects/veda/denoised.gif" generation="/assets/img/projects/veda/generation.gif" caption="A molecule takes shape over 100 sampling steps. The animation shows the model's denoised predictions with a fixed camera and scale." %}
+## Geometry at a fixed sampling budget
 
-### Method
+On GEOM-DRUGS, VEDA-S and its architectural baseline SemlaFlow both use 100 function evaluations. VEDA-S achieves higher validity and connectivity, along with lower median relaxation energy and smaller coordinate displacement after optimization.
 
-- A variance-exploding (VE) noise schedule acts like simulated annealing, smoothing the molecular energy landscape during sampling.
-- A preconditioning scheme reconciles coordinate prediction with the residual-style objective used by diffusion models.
-- VEDA-E uses an EGNN backbone with implicit bond inference, while VEDA-S uses a Semla backbone with explicit bond generation.
-- Discrete masked diffusion and a Discrete Flow Matching sampler generate atom and bond features alongside 3D coordinates.
-- An arcsin-based scheduler allocates more sampling steps near log-SNR = 0, where the paper finds molecular structure formation to be especially sensitive.
+<div class="pv-highlights">
+  <div class="pv-highlight"><strong>98.8%</strong>Validity &amp; connectivity<br>92.0% for SemlaFlow</div>
+  <div class="pv-highlight"><strong>1.72</strong>Median relaxation energy (kcal/mol)<br>32.3 for SemlaFlow</div>
+  <div class="pv-highlight"><strong>0.096 Å</strong>Median RMSD after optimization<br>0.273 Å for SemlaFlow</div>
+</div>
 
-### Evaluation and results
+<div class="pv-table" markdown="1">
 
-The experiments use QM9 and GEOM-DRUGS, measuring stability, validity, uniqueness, relaxation energy, RMSD, and the number of function evaluations (NFE).
+| Method     |     NFE | Molecular<br>stability ↑ | Validity &amp;<br>connectivity ↑ | Median relaxation<br>energy ↓ (kcal/mol) | Median<br>RMSD ↓ (Å) |
+| ---------- | ------: | -----------------------: | -------------------------------: | ---------------------------------------: | -------------------: |
+| FlowMol2   |     100 |                    94.4% |                            74.6% |                                     17.9 |                0.992 |
+| SemlaFlow  |     100 |                    96.9% |                            92.0% |                                     32.3 |                0.273 |
+| VEDA-S     |      50 |                    96.8% |                            96.6% |                                     2.99 |                0.236 |
+| **VEDA-S** | **100** |                **99.5%** |                        **98.8%** |                                 **1.72** |            **0.096** |
 
-On QM9, VEDA-E reaches 97.9% valid-and-unique molecules with 50 NFE. VEDA-S reaches 98.9% with 100 NFE and remains competitive with only 30 or 50 steps.
+</div>
 
-On GEOM-DRUGS, VEDA-S achieves 0.995 molecular stability and 0.988 validity-and-connectivity at 100 NFE. Its median relaxation energy is 1.72 kcal/mol, compared with 32.3 kcal/mol for SemlaFlow.
+<p class="pv-note">Selected GEOM-DRUGS results from Table 2. NFE is the number of function evaluations. Energy and RMSD compare generated geometries with their GFN2-xTB-optimized geometries.</p>
 
-These results show that the same framework can preserve chemical and geometric quality while reducing the sampling cost of 3D generation.
+## How VEDA works
 
-[Paper](https://doi.org/10.1609/aaai.v40i33.40063) · [arXiv](https://arxiv.org/abs/2511.09568) · [Code](https://github.com/peiningzhang/VEDA)
+<figure>
+  <a href="{{ '/assets/img/publication_preview/veda.png' | relative_url }}">
+    <img src="{{ '/assets/img/publication_preview/veda.png' | relative_url }}" width="1584" height="696" alt="VEDA framework showing training in the upper panel and sampling in the lower panel" loading="lazy">
+  </a>
+  <figcaption>Training and sampling overview from Figure 1 of the AAAI paper.</figcaption>
+</figure>
+
+1. **Annealing-inspired diffusion.** A variance-exploding noise schedule supports exploration early in sampling and refinement as noise decreases.
+2. **Coordinate preconditioning.** The framework aligns the equivariant network's coordinate predictions with the residual-based diffusion objective.
+3. **Sampling schedule.** An arcsin-based schedule redistributes evaluations toward noise levels where the geometry is especially sensitive.
+
+VEDA-E infers bonds from geometry using an EGNN backbone. VEDA-S uses a Semla backbone and generates bonds explicitly.
+
+## Sampling budget across benchmarks
+
+On GEOM-DRUGS, reducing VEDA-S from 100 to 50 evaluations gives **96.6% validity and connectivity** and a **2.99 kcal/mol** median relaxation energy. On QM9, VEDA-E reaches **97.9% valid and unique** at 50 evaluations, while VEDA-S reaches **98.9%** at 100.
+
+<p class="pv-note">QM9 valid-and-unique rates and GEOM-DRUGS validity-and-connectivity rates are different metrics. See Tables 1 and 2 for the full comparisons.</p>
+
+## Citation
+
+```bibtex
+@inproceedings{zhang2026veda,
+  title = {VEDA: Generation of 3D Molecules via Variance-Exploding Diffusion with Annealing},
+  author = {Zhang, Peining and Bi, Jinbo and Song, Minghu},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year = {2026},
+  volume = {40},
+  number = {33},
+  pages = {28346--28354},
+  doi = {10.1609/aaai.v40i33.40063}
+}
+```
+
+</div>

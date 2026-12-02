@@ -16,29 +16,29 @@ body > .container[role="main"] {
   background: #f8fafc;
   color: #243349;
 }
-.pocketve-page {
+.paper-showcase {
   line-height: 1.8;
   padding-bottom: 3rem;
 }
-.pocketve-page > p,
-.pocketve-page > ol,
-.pocketve-page > h2 {
+.paper-showcase > p,
+.paper-showcase > ol,
+.paper-showcase > h2 {
   max-width: 750px;
   margin-left: auto;
   margin-right: auto;
 }
-.pocketve-page .pv-hero {
+.paper-showcase .pv-hero {
   text-align: center;
   max-width: 960px;
   margin: 0 auto;
 }
-.pocketve-page .pv-hero h1 {
+.paper-showcase .pv-hero h1 {
   font-size: clamp(1.8rem, 4vw, 3rem);
   font-weight: 700;
   line-height: 1.22;
   letter-spacing: -0.03em;
 }
-.pocketve-page .pv-venue {
+.paper-showcase .pv-venue {
   display: inline-block;
   padding: 0.25rem 1rem;
   border-radius: 2rem;
@@ -47,111 +47,111 @@ body > .container[role="main"] {
   font-weight: 600;
   margin-bottom: 1.3rem;
 }
-.pocketve-page .pv-authors {
+.paper-showcase .pv-authors {
   margin: 1.2rem 0 0.1rem;
   font-size: 1.15rem;
 }
-.pocketve-page .pv-links {
+.paper-showcase .pv-links {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.65rem;
   margin: 1.4rem 0;
 }
-.pocketve-page .pv-links a {
+.paper-showcase .pv-links a {
   color: #fff;
   background: #243349;
   border-radius: 2rem;
   padding: 0.45rem 1.1rem;
 }
-.pocketve-page .pv-links i {
+.paper-showcase .pv-links i {
   margin-right: 0.35rem;
 }
-.pocketve-page .pv-intro {
+.paper-showcase .pv-intro {
   max-width: 750px;
   margin: 1.4rem auto;
   font-size: 1.15rem;
 }
-.pocketve-page .pv-visual {
+.paper-showcase .pv-visual {
   margin: 1rem auto 2rem;
   text-align: center;
 }
-.pocketve-page .pv-visual img {
+.paper-showcase .pv-visual img {
   width: 100%;
   max-width: 1000px;
   height: auto;
   border-radius: 14px;
   background: #fff;
 }
-.pocketve-page .pv-highlights {
+.paper-showcase .pv-highlights {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
   margin: 2rem 0;
 }
-.pocketve-page .pv-highlight,
-.pocketve-page .pv-speeds,
-.pocketve-page .highlight {
+.paper-showcase .pv-highlight,
+.paper-showcase .pv-speeds,
+.paper-showcase .highlight {
   background: #f8fafc;
   color: #243349;
   border: 1px solid #e2e8f0;
   border-radius: 14px;
   padding: 1.4rem;
 }
-.pocketve-page .pv-highlight strong {
+.paper-showcase .pv-highlight strong {
   display: block;
   color: #3730a3;
   font-size: 2.3rem;
   line-height: 1.5;
 }
-.pocketve-page h2 {
+.paper-showcase h2 {
   margin-top: 3.5rem;
   margin-bottom: 1.3rem;
   font-weight: 600;
 }
-.pocketve-page figure {
+.paper-showcase figure {
   margin: 2rem 0;
 }
-.pocketve-page figure img {
+.paper-showcase figure img {
   width: 100%;
   height: auto;
   background: white;
   border-radius: 8px;
 }
-.pocketve-page figcaption,
-.pocketve-page .pv-note {
+.paper-showcase figcaption,
+.paper-showcase .pv-note {
   font-size: 0.85rem;
   color: #64748b;
   line-height: 1.6;
 }
-.pocketve-page figcaption {
+.paper-showcase figcaption {
   margin-top: 0.65rem;
 }
-.pocketve-page .pv-table {
+.paper-showcase .pv-table {
   overflow-x: auto;
   margin: 1.5rem 0;
 }
-.pocketve-page table {
+.paper-showcase table {
   width: 100%;
   font-variant-numeric: tabular-nums;
   font-size: 0.9rem;
 }
-.pocketve-page th,
-.pocketve-page td {
+.paper-showcase th,
+.paper-showcase td {
   padding: 0.65rem;
   border-bottom: 1px solid var(--global-divider-color);
   white-space: normal;
   vertical-align: middle;
 }
-.pocketve-page th {
+.paper-showcase th {
   line-height: 1.4;
   padding: 0.6rem 0.4rem;
 }
-.pocketve-page .pv-speeds {
+.paper-showcase .pv-speeds {
   max-width: 850px;
   margin: 1.5rem auto;
 }
-.pocketve-page .pv-speed {
+.paper-showcase .pv-speed {
   display: grid;
   grid-template-columns: 145px 1fr 85px;
   gap: 1rem;
@@ -159,29 +159,29 @@ body > .container[role="main"] {
   margin: 1rem 0;
   font-variant-numeric: tabular-nums;
 }
-.pocketve-page .pv-track {
+.paper-showcase .pv-track {
   background: #e2e8f0;
   height: 14px;
   border-radius: 8px;
   overflow: hidden;
 }
-.pocketve-page .pv-bar {
+.paper-showcase .pv-bar {
   display: block;
   height: 100%;
   background: #94a3b8;
   border-radius: 8px;
 }
-.pocketve-page .pv-bar-primary {
+.paper-showcase .pv-bar-primary {
   background: #6366f1;
 }
-.pocketve-page .highlight pre {
+.paper-showcase .highlight pre {
   background: transparent;
 }
 @media (max-width: 600px) {
-  .pocketve-page .pv-highlights {
+  .paper-showcase .pv-highlights {
     grid-template-columns: 1fr;
   }
-  .pocketve-page .pv-speed {
+  .paper-showcase .pv-speed {
     grid-template-columns: 95px 1fr 65px;
     gap: 0.5rem;
     font-size: 0.8rem;

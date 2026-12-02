@@ -9,7 +9,7 @@ github: https://github.com/peiningzhang/PocketVE
 category: research
 ---
 
-<div class="pocketve-page" markdown="1">
+<div class="paper-showcase" markdown="1">
 
 <header class="pv-hero">
   <span class="pv-venue">NeurIPS 2026</span>
