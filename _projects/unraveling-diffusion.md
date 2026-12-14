@@ -42,9 +42,9 @@ github: https://github.com/peiningzhang/sbdd-3d-benchmark
       </section>
       <section><h3>Geometry and Vina Score</h3>
         <p id="sb-axis"></p>
-        <svg id="sb-plot" viewBox="0 0 400 330" role="group" aria-label="Model validity versus Vina Score"></svg>
+        <svg id="sb-plot" viewBox="0 0 400 330" role="group" aria-label="Model validity versus negative Vina Score"></svg>
         <div id="sb-focus" aria-live="polite"></div>
-        <p class="pv-note">Hover, tap or focus a model to compare both stages. Lower Vina Scores are better. Each pose is scored directly without redocking.</p>
+        <p class="pv-note">Hover, tap or focus a model to compare both stages. The vertical axis shows −Vina Score, so higher is better. Each pose is scored directly without redocking.</p>
       </section>
     </div>
     <div class="sb-line"><h3>Model comparison</h3><label><input type="checkbox" id="sb-more"> All metrics and counts</label></div>
