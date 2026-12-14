@@ -6,6 +6,8 @@ on:
       - main
       - master
   workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1"
 
 permissions:
   contents: read
@@ -36,6 +38,11 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y imagemagick
       - name: Install Python deps 📦
         run: pip3 install --upgrade nbconvert
+      - name: Refresh SBDD results (keep bundled snapshot on failure)
+        continue-on-error: ${{ github.event_name != 'schedule' }}
+        run: |
+          git clone --depth 1 --branch main https://github.com/peiningzhang/sbdd-3d-benchmark.git "$RUNNER_TEMP/sbdd"
+          python _scripts/sbdd.py "$RUNNER_TEMP/sbdd"
       - name: Build site 🏗️
         env:
           JEKYLL_ENV: production
