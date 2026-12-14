@@ -83,6 +83,8 @@
         ["pockets", "Pockets", 0],
         ["tested" + s, "Tested", 0],
         [key, "Validity3D", 1, pct],
+        ["vina_score" + s, "Vina Score", -1, (n) => n.toFixed(2)],
+        ["vina_min" + s, "Vina Min", -1, (n) => n.toFixed(2)],
         ["strain" + s, "Strain", -1, (n) => n.toFixed(1)],
         ["clash_free" + s, "Clash-free", 1, pct],
         ["qed", "QED", 1],

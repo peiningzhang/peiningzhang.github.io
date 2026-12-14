@@ -48,7 +48,7 @@ github: https://github.com/peiningzhang/sbdd-3d-benchmark
       </section>
     </div>
     <div class="sb-line"><h3>Model comparison</h3><label><input type="checkbox" id="sb-more"> All metrics and counts</label></div>
-    <p class="pv-note">Select a column to sort. Deeper teal indicates a better value within that column. Scores average pocket-level statistics. Strain is in kcal/mol and centroid distance in Å.</p>
+    <p class="pv-note">Select a column to sort. Deeper teal indicates a better value within that column. Scores average pocket-level statistics. Vina Score evaluates the current pose. Vina Min scores it after local optimization by Vina. Both columns show original scores (lower is better). Vina and strain use kcal/mol and centroid distance uses Å.</p>
     <div class="sb-scroll"><table id="sb-table" aria-label="Benchmark results"></table></div>
   </div>
   <p id="sb-status" role="status">For the full results, see the <a href="{{ page.github }}/tree/main/results">source tables</a>.</p>
