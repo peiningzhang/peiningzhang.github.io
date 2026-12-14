@@ -46,10 +46,11 @@
           )
           .join("") +
         '<div style="margin-left:7rem;display:flex;justify-content:space-between"><small>0%</small><small>50%</small><small>100%</small></div>';
-      $("axis").textContent = "QED vs. " + (relaxed ? "relaxed" : "generated") + " Validity3D";
+      $("axis").textContent = "Vina Score vs. " + (relaxed ? "relaxed" : "generated") + " Validity3D";
       const max = Math.min(1, Math.ceil(Math.max(...rows.map((r) => r[key])) * 4) / 4);
-      const low = Math.floor(Math.min(...rows.map((r) => r.qed)) * 10) / 10,
-        high = Math.ceil(Math.max(...rows.map((r) => r.qed)) * 10) / 10;
+      const score = "vina_score" + s;
+      const low = Math.floor(Math.min(...rows.map((r) => r[score]))),
+        high = Math.ceil(Math.max(...rows.map((r) => r[score])));
       const color = relaxed ? "#00776d" : "#4557bc";
       $("plot").innerHTML =
         [0, 0.25, 0.5, 0.75, 1]
@@ -58,11 +59,11 @@
               `<path d="M46 ${280 - t * 250}h324" stroke="#dbe4eb"/><text x="39" y="${285 - t * 250}" text-anchor="end" font-size="12">${(low + t * (high - low)).toFixed(2)}</text><text x="${46 + t * 324}" y="302" text-anchor="middle" font-size="12">${+(t * max * 100).toFixed(1)}%</text>`
           )
           .join("") +
-        '<text x="9" y="15" font-size="12">QED</text><text x="174" y="325" font-size="12">Validity3D</text>' +
+        '<text x="9" y="15" font-size="12">Vina Score (kcal/mol)</text><text x="174" y="325" font-size="12">Validity3D</text>' +
         ordered
           .map(
             (r) =>
-              `<circle tabindex="0" aria-label="${r.model}" cx="${46 + (r[key] / max) * 324}" cy="${280 - (250 * (r.qed - low)) / (high - low)}" r="6" fill="${color}"><title>${r.model} · ${pct(r[key])}</title></circle>`
+              `<circle tabindex="0" aria-label="${r.model}" cx="${46 + (r[key] / max) * 324}" cy="${280 - (250 * (r[score] - low)) / (high - low)}" r="6" fill="${color}"><title>${r.model} · ${pct(r[key])} · ${r[score].toFixed(2)} kcal/mol</title></circle>`
           )
           .join("");
       const bars = [...$("bars").querySelectorAll("button")],
@@ -71,7 +72,7 @@
         selected = r;
         for (const list of [bars, dots]) list.forEach((el, i) => el.classList.toggle("active", ordered[i] === r));
         $("focus").innerHTML =
-          `<b>${r.model}</b> · QED ${r.qed.toFixed(3)}<br>Validity3D &nbsp; <span class="sb-before">${pct(r[v])}</span> → <span class="sb-after">${pct(r[vr])}</span><br>Strain &nbsp; ${r.strain.toFixed(1)} → ${r.strain_relaxed.toFixed(1)} kcal/mol`;
+          `<b>${r.model}</b> · Vina Score ${r[score].toFixed(2)} kcal/mol<br>Validity3D &nbsp; <span class="sb-before">${pct(r[v])}</span> → <span class="sb-after">${pct(r[vr])}</span><br>Strain &nbsp; ${r.strain.toFixed(1)} → ${r.strain_relaxed.toFixed(1)} kcal/mol`;
       }
       for (const list of [bars, dots]) list.forEach((el, i) => (el.onmouseenter = el.onfocus = el.onclick = () => focus(ordered[i])));
       focus(selected);

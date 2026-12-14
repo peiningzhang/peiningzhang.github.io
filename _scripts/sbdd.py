@@ -11,7 +11,7 @@ repo = Path(sys.argv[1])
 revision, date = subprocess.check_output(
     ["git", "log", "-1", "--format=%H %cs"], cwd=repo, text=True
 ).split()
-fields = """pockets records tested unique tested_relaxed relax_input diversity qed sa
+fields = """pockets records tested unique tested_relaxed relax_input vina_score vina_score_relaxed diversity qed sa
 valid3d strain clash_free centroid_dist valid3d_relaxed strain_relaxed clash_free_relaxed
 centroid_dist_relaxed relax_ok valid3d_crossdocked valid3d_crossdocked_relaxed""".split()
 rows = []
