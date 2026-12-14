@@ -5,6 +5,7 @@ description: A review of diffusion models for molecular generation and drug disc
 img: assets/img/publication_preview/survey-sbdd.png
 importance: 2
 category: research
+github: https://github.com/peiningzhang/sbdd-3d-benchmark
 ---
 
 ### Scope
@@ -39,4 +40,4 @@ The paper identifies data sparsity, limited interpretability, unreliable evaluat
 
 Future directions include physics-informed diffusion, better target-aware and multimodal modeling, more realistic benchmarks, and methods that make the generation process easier to inspect.
 
-[Paper](https://doi.org/10.1016/j.drudis.2025.104413) · [arXiv](https://arxiv.org/abs/2507.08005)
+[Paper](https://doi.org/10.1016/j.drudis.2025.104413) · [arXiv](https://arxiv.org/abs/2507.08005) · [Benchmark code]({{ page.github }})
